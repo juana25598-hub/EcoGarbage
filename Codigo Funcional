@@ -1,0 +1,36 @@
+// =========================================================================
+// CÓDIGO LIMPIO - SISTEMA DE RIEGO SOLAR (ESP32)
+// =========================================================================
+
+const int PIN_SENSOR_DO = 34; // Pin DO del módulo azul del sensor
+const int PIN_RELE      = 26; // Pin IN del módulo relé
+
+// Lógica inversa confirmada en tus pruebas:
+const int RELE_ENCENDIDO = LOW;  // Prende la bomba
+const int RELE_APAGADO   = HIGH; // Apaga la bomba
+
+void setup() {
+  Serial.begin(115200);
+  
+  pinMode(PIN_SENSOR_DO, INPUT);
+  pinMode(PIN_RELE, OUTPUT);
+
+  // Arranca con la bomba apagada
+  digitalWrite(PIN_RELE, RELE_APAGADO);
+}
+
+void loop() {
+  // HIGH (1) = Tierra SECA (LED verde apagado)
+  // LOW  (0) = Tierra HÚMEDA (LED verde encendido)
+  int estadoSensor = digitalRead(PIN_SENSOR_DO);
+
+  if (estadoSensor == HIGH) {
+    digitalWrite(PIN_RELE, RELE_ENCENDIDO);
+    Serial.println("SECO -> BOMBA PRENDIDA");
+  } else {
+    digitalWrite(PIN_RELE, RELE_APAGADO);
+    Serial.println("HUMEDO -> BOMBA APAGADA");
+  }
+
+  delay(500);
+}
